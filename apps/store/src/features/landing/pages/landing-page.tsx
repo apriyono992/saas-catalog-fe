@@ -28,7 +28,8 @@ const FEATURES = [
 ] as const
 
 export function LandingPage() {
-  const cmsLoginUrl = storeEnv.cmsUrl ? `${storeEnv.cmsUrl}/login` : '/login'
+  const tenantLoginUrl = storeEnv.tenantUrl ? `${storeEnv.tenantUrl}/login` : '/login'
+  const tenantRegisterUrl = storeEnv.tenantUrl ? `${storeEnv.tenantUrl}/register` : '/register'
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
@@ -40,9 +41,12 @@ export function LandingPage() {
           </div>
           <div className="flex items-center gap-3">
             <ThemeToggle />
+            <Button variant="outline" asChild>
+              <a href={tenantRegisterUrl}>Daftar</a>
+            </Button>
             <Button asChild>
-              <a href={cmsLoginUrl}>
-                Login ke CMS
+              <a href={tenantLoginUrl}>
+                Login Tenant
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </Button>
@@ -57,14 +61,17 @@ export function LandingPage() {
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
             Bangun etalase katalog produk online untuk bisnis Anda dengan subdomain sendiri,
-            tampilan yang dapat disesuaikan, dan integrasi tautan ke berbagai marketplace.
+            kelola banyak toko dalam satu akun, dan undang tim dengan kontrol akses RBAC.
           </p>
           <div className="mt-8 flex justify-center gap-4">
             <Button size="lg" asChild>
-              <a href={cmsLoginUrl}>
-                Masuk ke Dashboard CMS
+              <a href={tenantRegisterUrl}>
+                Buat Akun &amp; Toko Gratis
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <a href={tenantLoginUrl}>Masuk Portal Tenant</a>
             </Button>
           </div>
         </section>

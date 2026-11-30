@@ -5,7 +5,7 @@ function normalizeUrl(value: string | undefined): string {
 export const storeEnv = {
   apiBaseUrl: normalizeUrl(import.meta.env.VITE_API_BASE_URL),
   publicBaseDomain: (import.meta.env.VITE_PUBLIC_BASE_DOMAIN ?? '').trim().toLowerCase(),
-  cmsUrl: normalizeUrl(import.meta.env.VITE_CMS_URL),
+  tenantUrl: normalizeUrl(import.meta.env.VITE_TENANT_URL),
   devTenantHost: (import.meta.env.VITE_DEV_TENANT_HOST ?? '').trim().toLowerCase(),
 } as const
 
