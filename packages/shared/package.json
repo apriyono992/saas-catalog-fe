@@ -1,0 +1,9 @@
+{
+  "name": "@catalog/shared",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "echo \"@catalog/shared is consumed directly from source\""
+  }
+}

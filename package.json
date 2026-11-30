@@ -4,10 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "dev:store": "pnpm --filter @catalog/store dev",
+    "dev:cms": "pnpm --filter @catalog/cms dev",
+    "build:store": "pnpm --filter @catalog/store build",
+    "build:cms": "pnpm --filter @catalog/cms build",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
